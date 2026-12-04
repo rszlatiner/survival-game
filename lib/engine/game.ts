@@ -1,3 +1,4 @@
+import { isRudeName } from "@/lib/engine/names";
 import { MAX_DEVICES, MAX_TEAMS, START_STOCK } from "@/lib/config";
 import { ZONE_IDS } from "@/lib/questions/types";
 import { makeRng } from "@/lib/rng";
@@ -8,6 +9,7 @@ export type GameErrorCode =
   | "TOO_MANY_TEAMS"
   | "TOO_MANY_DEVICES"
   | "EMPTY_NAME"
+  | "BAD_NAME"
   | "NOT_FOUND"
   | "BAD_INDEX"
   | "NO_TEAMS"
@@ -45,6 +47,7 @@ function bump(g: GameState, patch: Partial<GameState>): GameState {
 function cleanName(name: string): string {
   const n = name.trim().replace(/\s+/g, " ").slice(0, NAME_MAX).trim();
   if (!n) throw new GameError("EMPTY_NAME");
+  if (isRudeName(n)) throw new GameError("BAD_NAME");
   return n;
 }
 

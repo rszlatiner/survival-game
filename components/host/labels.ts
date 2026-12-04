@@ -10,6 +10,7 @@ const HOST_ERRORS: Record<string, string> = {
   BAD_AMOUNT: "Enter a whole number in the allowed range.",
   BAD_INDEX: "That device is not on the team.",
   EMPTY_NAME: "A team name cannot be empty.",
+  BAD_NAME: "Please pick a friendlier team name.",
   NOT_FOUND: "That game or team was not found.",
   SAVE_FAILED: "The game could not be saved. Try again.",
   SERVER_MISCONFIGURED: "The server is not set up correctly. Check its settings.",

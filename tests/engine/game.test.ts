@@ -88,6 +88,8 @@ describe("addTeam / joinTeam", () => {
     expect(addTeam(mk(), "  Sea   Dogs \t United ", "d").g.teams[0].name).toBe("Sea Dogs United");
     expect(addTeam(mk(), "x".repeat(40), "d").g.teams[0].name).toBe("x".repeat(24));
     expect(code(() => addTeam(mk(), "   ", "d"))).toBe("EMPTY_NAME");
+    expect(code(() => addTeam(mk(), "Sh1t Squad", "d"))).toBe("BAD_NAME");
+    expect(code(() => addTeam(mk(), "Class 8A", "d"))).toBeUndefined();
   });
   it("rejects 9th team", () => {
     expect(code(() => addTeam(withTeams(8), "Nine", "d9"))).toBe("TOO_MANY_TEAMS");
@@ -158,6 +160,7 @@ describe("rename / remove", () => {
     let g = renameTeam(withTeams(2), "t1", "  New  Name ");
     expect(g.teams[0].name).toBe("New Name");
     expect(code(() => renameTeam(g, "t1", " "))).toBe("EMPTY_NAME");
+    expect(code(() => renameTeam(g, "t1", "b!tch"))).toBe("BAD_NAME");
     expect(code(() => renameTeam(g, "zz", "a"))).toBe("NOT_FOUND");
     g = removeTeam(g, "t1");
     expect(g.teams.map((t) => t.id)).toEqual(["t2"]);
